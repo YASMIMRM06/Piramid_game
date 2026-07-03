@@ -119,7 +119,10 @@ class _StudentFormViewState extends State<StudentFormView> {
     } else {
       await widget.viewModel.commands.addStudent(student);
     }
-    if (mounted) context.pop();
+    if (mounted) {
+      widget.viewModel.commands.fetchRanking();
+      context.pop();
+    }
   }
 
   Future<void> _pickDate() async {

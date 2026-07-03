@@ -76,7 +76,7 @@ class _HomeViewState extends State<HomeView> {
           );
         }
         return ListView.builder(
-          padding: AppSpacing.paddingMd,
+          padding: AppSpacing.paddingMd.copyWith(bottom: 96),
           itemCount: students.length,
           itemBuilder: (context, index) {
             final student = students[index];

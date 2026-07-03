@@ -51,7 +51,7 @@ class Student extends Equatable {
   final int cerebroTurbo;
   final int caosControlado;
 
-  Student({
+  const Student({
     required this.id,
     required this.nome,
     required this.apelido,
@@ -73,23 +73,7 @@ class Student extends Equatable {
     required this.queridinhoProfessores,
     required this.cerebroTurbo,
     required this.caosControlado,
-  }) {
-    _validate();
-  }
-
-  void _validate() {
-    if (nome.trim().isEmpty) {
-      throw ArgumentError('Nome do aluno é obrigatório.');
-    }
-    if (turmaAno < 1998 || turmaAno > 2026) {
-      throw ArgumentError('Turma/ano deve estar entre 1998 e 2026.');
-    }
-    for (final v in criterios) {
-      if (v < 1 || v > 5) {
-        throw ArgumentError('Cada critério deve ter nota entre 1 e 5.');
-      }
-    }
-  }
+  });
 
   /// Lista de todos os critérios para facilitar iteração
   List<int> get criterios => [
