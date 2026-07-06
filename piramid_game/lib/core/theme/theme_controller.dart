@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
-import '../../core/typedefs/types_defs.dart';
-import '../../domain/usecases/theme_usecases.dart';
+import '../../domain/facades/theme_facade_usecases_interface.dart';
 
+/// ViewModel do tema.
+///
+/// Depende apenas da [IThemeFacadeUseCases], sem conhecer os use cases
+/// individuais — mantendo a mesma cadeia arquitetural usada para os alunos:
+/// services → repositories → use cases → facade → viewmodel (aqui) → UI.
 class ThemeController {
-  final IGetThemeUseCase _getTheme;
-  final ISaveThemeUseCase _saveTheme;
+  final IThemeFacadeUseCases _facade;
 
-  ThemeController({
-    required IGetThemeUseCase getThemeUseCase,
-    required ISaveThemeUseCase saveThemeUseCase,
-  })  : _getTheme = getThemeUseCase,
-        _saveTheme = saveThemeUseCase;
+  ThemeController({required IThemeFacadeUseCases facade}) : _facade = facade;
 
   final themeMode = signal<ThemeMode>(ThemeMode.light);
 
@@ -22,7 +21,7 @@ class ThemeController {
   /// Chamado em main() antes do runApp().
   Future<void> loadTheme() async {
     // NoParams = () — passa a tuple vazia como valor
-    final result = await _getTheme(const ());
+    final result = await _facade.getTheme(const ());
     result.fold(
       onSuccess: (mode) => themeMode.value = mode,
       onFailure: (_) => themeMode.value = ThemeMode.light,
@@ -35,6 +34,6 @@ class ThemeController {
         ? ThemeMode.dark
         : ThemeMode.light;
     themeMode.value = next;
-    await _saveTheme((mode: next));
+    await _facade.saveTheme((mode: next));
   }
 }

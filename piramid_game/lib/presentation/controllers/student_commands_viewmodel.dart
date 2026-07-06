@@ -2,6 +2,7 @@ import 'package:signals_flutter/signals_flutter.dart';
 
 import '../../core/failure/failure.dart';
 import '../../core/patterns/command.dart';
+import '../../core/typedefs/types_defs.dart';
 import '../../domain/models/student_entity.dart';
 import '../commands/student_commands.dart';
 import 'student_state_viewmodel.dart';
@@ -127,14 +128,14 @@ class StudentCommandsViewmodel {
     await _getRankingCommand.executeWith(());
   }
 
-  Future<void> addStudent(Student student) async {
+  Future<StudentResult> addStudent(Student student) async {
     state.clearMessage();
-    await _saveStudentCommand.executeWith((student: student));
+    return _saveStudentCommand.executeWith((student: student));
   }
 
-  Future<void> editStudent(Student student) async {
+  Future<StudentResult> editStudent(Student student) async {
     state.clearMessage();
-    await _updateStudentCommand.executeWith((student: student));
+    return _updateStudentCommand.executeWith((student: student));
   }
 
   Future<void> removeStudent(String id) async {

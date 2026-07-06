@@ -2,11 +2,15 @@ import 'package:auto_injector/auto_injector.dart';
 
 import '../../data/repositories/student_repository_impl.dart';
 import '../../data/repositories/student_repository_interface.dart';
+import '../../data/repositories/theme_repository_impl.dart';
+import '../../data/repositories/theme_repository_interface.dart';
 import '../../data/services/student_local_storage_interface.dart';
 import '../../data/services/student_shared_preferences_impl.dart';
 import '../../data/services/theme_local_storage_service.dart';
 import '../../domain/facades/student_facade_usecases_impl.dart';
 import '../../domain/facades/student_facade_usecases_interface.dart';
+import '../../domain/facades/theme_facade_usecases_impl.dart';
+import '../../domain/facades/theme_facade_usecases_interface.dart';
 import '../../domain/usecases/student_usecases_impl.dart';
 import '../../domain/usecases/student_usecases_interfaces.dart';
 import '../../domain/usecases/theme_usecases.dart';
@@ -20,11 +24,17 @@ void setupInjection() {
   injector.addSingleton<IThemeLocalStorage>(
       ThemeSharedPreferencesService.new);
 
+  // ── Theme repository ───────────────────────────────────────────
+  injector.addSingleton<IThemeRepository>(ThemeRepositoryImpl.new);
+
   // ── Theme use cases ────────────────────────────────────────────
   injector.addSingleton<IGetThemeUseCase>(GetThemeUseCaseImpl.new);
   injector.addSingleton<ISaveThemeUseCase>(SaveThemeUseCaseImpl.new);
 
-  // ── Theme controller (agora depende dos use cases) ─────────────
+  // ── Theme facade ───────────────────────────────────────────────
+  injector.addSingleton<IThemeFacadeUseCases>(ThemeFacadeUseCasesImpl.new);
+
+  // ── Theme controller (viewmodel; depende apenas da facade) ──────
   injector.addSingleton<ThemeController>(ThemeController.new);
 
   // ── Student service ────────────────────────────────────────────

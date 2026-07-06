@@ -16,10 +16,15 @@ class StarRatingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Trava de UI: são desenhadas exatamente 5 estrelas, com valores fixos
+    // de 1 a 5 (index + 1). Não existe um "tap target" para 0 estrelas —
+    // ou seja, é fisicamente impossível pelo toque selecionar uma nota
+    // menor que 1. Isso garante, só pela construção da tela, a regra do
+    // enunciado: "Cada critério deve possuir nota entre 1 e 5 estrelas".
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(5, (index) {
-        final starValue = index + 1;
+        final starValue = index + 1; // 1, 2, 3, 4, 5 — nunca 0
         return GestureDetector(
           onTap: onChanged != null ? () => onChanged!(starValue) : null,
           child: Padding(

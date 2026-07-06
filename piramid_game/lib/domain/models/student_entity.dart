@@ -73,7 +73,35 @@ class Student extends Equatable {
     required this.queridinhoProfessores,
     required this.cerebroTurbo,
     required this.caosControlado,
-  });
+  })  : assert(resenha >= 1 && resenha <= 5,
+            'Resenha deve estar entre 1 e 5 estrelas'),
+        assert(presencaVip >= 1 && presencaVip <= 5,
+            'Presença VIP deve estar entre 1 e 5 estrelas'),
+        assert(aura >= 1 && aura <= 5, 'Aura deve estar entre 1 e 5 estrelas'),
+        assert(modoParceiro >= 1 && modoParceiro <= 5,
+            'Modo Parceiro deve estar entre 1 e 5 estrelas'),
+        assert(carisma >= 1 && carisma <= 5,
+            'Carisma deve estar entre 1 e 5 estrelas'),
+        assert(
+            humor >= 1 && humor <= 5, 'Humor deve estar entre 1 e 5 estrelas'),
+        assert(energiaGrupo >= 1 && energiaGrupo <= 5,
+            'Energia de Grupo deve estar entre 1 e 5 estrelas'),
+        assert(criatividade >= 1 && criatividade <= 5,
+            'Criatividade deve estar entre 1 e 5 estrelas'),
+        assert(modoAtleta >= 1 && modoAtleta <= 5,
+            'Modo Atleta deve estar entre 1 e 5 estrelas'),
+        assert(talentosPalco >= 1 && talentosPalco <= 5,
+            'Talentos de Palco deve estar entre 1 e 5 estrelas'),
+        assert(dripEscolar >= 1 && dripEscolar <= 5,
+            'Drip Escolar deve estar entre 1 e 5 estrelas'),
+        assert(coracaoDorama >= 1 && coracaoDorama <= 5,
+            'Coração de Dorama deve estar entre 1 e 5 estrelas'),
+        assert(queridinhoProfessores >= 1 && queridinhoProfessores <= 5,
+            'Queridinho dos Professores deve estar entre 1 e 5 estrelas'),
+        assert(cerebroTurbo >= 1 && cerebroTurbo <= 5,
+            'Cérebro Turbo deve estar entre 1 e 5 estrelas'),
+        assert(caosControlado >= 1 && caosControlado <= 5,
+            'Caos Controlado deve estar entre 1 e 5 estrelas');
 
   /// Lista de todos os critérios para facilitar iteração
   List<int> get criterios => [

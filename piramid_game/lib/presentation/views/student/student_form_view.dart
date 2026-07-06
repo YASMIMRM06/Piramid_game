@@ -114,15 +114,44 @@ class _StudentFormViewState extends State<StudentFormView> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final student = _buildStudent();
-    if (_isEditing) {
-      await widget.viewModel.commands.editStudent(student);
-    } else {
-      await widget.viewModel.commands.addStudent(student);
-    }
-    if (mounted) {
-      widget.viewModel.commands.fetchRanking();
-      context.pop();
-    }
+
+    final result = _isEditing
+        ? await widget.viewModel.commands.editStudent(student)
+        : await widget.viewModel.commands.addStudent(student);
+
+    if (!mounted) return;
+
+    result.fold(
+      onSuccess: (_) {
+        widget.viewModel.commands.fetchRanking();
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                _isEditing
+                    ? 'Aluno atualizado com sucesso!'
+                    : 'Aluno cadastrado com sucesso!',
+              ),
+              backgroundColor: Colors.green.shade600,
+              behavior: SnackBarBehavior.floating,
+              duration: const Duration(seconds: 2),
+            ),
+          );
+        context.pop();
+      },
+      onFailure: (err) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(err.msg),
+              backgroundColor: Colors.red.shade600,
+              behavior: SnackBarBehavior.floating,
+            ),
+          );
+      },
+    );
   }
 
   Future<void> _pickDate() async {
