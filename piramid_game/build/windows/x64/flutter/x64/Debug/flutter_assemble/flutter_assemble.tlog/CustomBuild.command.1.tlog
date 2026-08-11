@@ -1,0 +1,28 @@
+^C:\USERS\YASMI\DESKTOP\PIRAMID_GAME-1\PIRAMID_GAME\BUILD\WINDOWS\X64\CMAKEFILES\DEC000EE31A4ACDA918EB5E0A8052752\FLUTTER_WINDOWS.DLL.RULE
+setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E env FLUTTER_ROOT=C:\flutter PROJECT_DIR=C:\Users\yasmi\Desktop\Piramid_game-1\piramid_game FLUTTER_ROOT=C:\flutter FLUTTER_EPHEMERAL_DIR=C:\Users\yasmi\Desktop\Piramid_game-1\piramid_game\windows\flutter\ephemeral PROJECT_DIR=C:\Users\yasmi\Desktop\Piramid_game-1\piramid_game FLUTTER_TARGET=C:\Users\yasmi\Desktop\Piramid_game-1\piramid_game\lib\main.dart DART_DEFINES=RkxVVFRFUl9WRVJTSU9OPTMuNDEuNA==,RkxVVFRFUl9DSEFOTkVMPXN0YWJsZQ==,RkxVVFRFUl9HSVRfVVJMPWh0dHBzOi8vZ2l0aHViLmNvbS9mbHV0dGVyL2ZsdXR0ZXIuZ2l0,RkxVVFRFUl9GUkFNRVdPUktfUkVWSVNJT049ZmYzN2JlZjYwMw==,RkxVVFRFUl9FTkdJTkVfUkVWSVNJT049ZTRiOGRjYTNmMQ==,RkxVVFRFUl9EQVJUX1ZFUlNJT049My4xMS4x DART_OBFUSCATION=false TRACK_WIDGET_CREATION=true TREE_SHAKE_ICONS=false PACKAGE_CONFIG=C:\Users\yasmi\Desktop\Piramid_game-1\piramid_game\.dart_tool\package_config.json C:/flutter/packages/flutter_tools/bin/tool_backend.bat windows-x64 Debug
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\YASMI\DESKTOP\PIRAMID_GAME-1\PIRAMID_GAME\BUILD\WINDOWS\X64\CMAKEFILES\D1079D69FB4ACA80863DC9D8803E0F1E\FLUTTER_ASSEMBLE.RULE
+setlocal
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\YASMI\DESKTOP\PIRAMID_GAME-1\PIRAMID_GAME\WINDOWS\FLUTTER\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/windows -BC:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64 --check-stamp-file C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/flutter/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

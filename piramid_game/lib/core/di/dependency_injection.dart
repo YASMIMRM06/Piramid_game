@@ -5,7 +5,7 @@ import '../../data/repositories/student_repository_interface.dart';
 import '../../data/repositories/theme_repository_impl.dart';
 import '../../data/repositories/theme_repository_interface.dart';
 import '../../data/services/student_local_storage_interface.dart';
-import '../../data/services/student_shared_preferences_impl.dart';
+import '../../data/services/student_sqlite_service.dart';
 import '../../data/services/theme_local_storage_service.dart';
 import '../../domain/facades/student_facade_usecases_impl.dart';
 import '../../domain/facades/student_facade_usecases_interface.dart';
@@ -39,7 +39,7 @@ void setupInjection() {
 
   // ── Student service ────────────────────────────────────────────
   injector.addSingleton<IStudentLocalStorage>(
-      StudentSharedPreferencesService.new);
+      StudentSQLiteService.new);
 
   // ── Repositories ───────────────────────────────────────────────
   injector.addSingleton<IStudentRepository>(StudentRepositoryImpl.new);

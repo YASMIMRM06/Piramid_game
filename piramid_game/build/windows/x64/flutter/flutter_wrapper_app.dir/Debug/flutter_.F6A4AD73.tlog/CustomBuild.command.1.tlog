@@ -1,0 +1,10 @@
+^C:\USERS\YASMI\DESKTOP\PIRAMID_GAME-1\PIRAMID_GAME\WINDOWS\FLUTTER\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\Microsoft Visual Studio\18\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/windows -BC:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64 --check-stamp-file C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/flutter/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

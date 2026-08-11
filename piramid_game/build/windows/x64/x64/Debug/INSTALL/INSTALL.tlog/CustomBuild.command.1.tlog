@@ -1,0 +1,10 @@
+^C:\USERS\YASMI\DESKTOP\PIRAMID_GAME-1\PIRAMID_GAME\BUILD\WINDOWS\X64\CMAKEFILES\0EEF83E017B074BD4E3B6774A33B2085\INSTALL_FORCE.RULE
+setlocal
+cd .
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

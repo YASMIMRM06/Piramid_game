@@ -1,0 +1,15 @@
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/CMakeFiles/INSTALL.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/CMakeFiles/ALL_BUILD.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/CMakeFiles/ZERO_CHECK.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/flutter/CMakeFiles/flutter_wrapper_plugin.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/flutter/CMakeFiles/flutter_wrapper_app.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/flutter/CMakeFiles/flutter_assemble.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/flutter/CMakeFiles/INSTALL.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/runner/CMakeFiles/piramid_game.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/runner/CMakeFiles/INSTALL.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/runner/CMakeFiles/ALL_BUILD.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/plugins/jni/CMakeFiles/INSTALL.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/plugins/jni/CMakeFiles/ALL_BUILD.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/plugins/jni/shared/CMakeFiles/jni.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/plugins/jni/shared/CMakeFiles/INSTALL.dir
+C:/Users/yasmi/Desktop/Piramid_game-1/piramid_game/build/windows/x64/plugins/jni/shared/CMakeFiles/ALL_BUILD.dir
