@@ -1,17 +1,25 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:signals_flutter/signals_flutter.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'core/di/dependency_injection.dart';
 import 'core/mock/mock_students.dart';
 import 'core/routes/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
-import 'data/services/student_shared_preferences_impl.dart';
+import 'data/services/student_sqlite_service.dart';
 import 'presentation/controllers/student_viewmodel.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Inicializa o sqflite_common_ffi para Windows / Linux / Web
+  if (!kIsWeb) {
+    sqfliteFfiInit();
+  }
+  databaseFactory = databaseFactoryFfi;
+
   setupInjection();
 
   // Carrega tema salvo
@@ -22,7 +30,7 @@ void main() async {
     debugPrint('[main] Erro ao carregar tema: $e');
   }
 
-  // Seed: verifica direto no SharedPreferences, sem depender de signal
+  // Seed: insere mocks se o banco estiver vazio
   try {
     await _seedMockDataIfNeeded();
   } catch (e) {
@@ -52,28 +60,27 @@ class PiramidGameApp extends StatelessWidget {
   }
 }
 
-/// Lê direto do SharedPreferences (sem signal) para decidir se insere mocks.
+/// Insere mocks apenas se o banco estiver vazio
 Future<void> _seedMockDataIfNeeded() async {
-  // Checa se já existe dado salvo
-  final prefs = await SharedPreferences.getInstance();
-  final raw = prefs.getString('students');
-  final temDados = raw != null && raw.isNotEmpty && raw != '[]';
+  final service = StudentSQLiteService();
+  final result  = await service.getAllStudents();
+
+  final temDados = result.fold(
+    onSuccess: (list) => list.isNotEmpty,
+    onFailure: (_)    => false,
+  );
 
   if (temDados) {
     debugPrint('[seed] Dados já existem, pulando seed.');
     return;
   }
 
-  debugPrint('[seed] Storage vazio — inserindo ${MockStudents.all.length} mocks...');
-
-  final service = StudentSharedPreferencesService();
+  debugPrint('[seed] Banco vazio — inserindo ${MockStudents.all.length} mocks...');
   for (final student in MockStudents.all) {
     await service.saveStudent(student);
   }
+  debugPrint('[seed] Mocks inseridos.');
 
-  debugPrint('[seed] Mocks inseridos com sucesso.');
-
-  // Agora carrega no ViewModel para a UI já ver na primeira tela
   final viewModel = injector.get<StudentViewModel>();
   await viewModel.commands.fetchStudents();
   await Future.delayed(const Duration(milliseconds: 200));

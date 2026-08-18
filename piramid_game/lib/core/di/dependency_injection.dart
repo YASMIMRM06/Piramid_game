@@ -20,42 +20,24 @@ import '../theme/theme_controller.dart';
 final injector = AutoInjector();
 
 void setupInjection() {
-  // ── Theme service ──────────────────────────────────────────────
-  injector.addSingleton<IThemeLocalStorage>(
-      ThemeSharedPreferencesService.new);
-
-  // ── Theme repository ───────────────────────────────────────────
+  // ── Theme ──────────────────────────────────────────────────────
+  injector.addSingleton<IThemeLocalStorage>(ThemeSharedPreferencesService.new);
   injector.addSingleton<IThemeRepository>(ThemeRepositoryImpl.new);
-
-  // ── Theme use cases ────────────────────────────────────────────
   injector.addSingleton<IGetThemeUseCase>(GetThemeUseCaseImpl.new);
   injector.addSingleton<ISaveThemeUseCase>(SaveThemeUseCaseImpl.new);
-
-  // ── Theme facade ───────────────────────────────────────────────
   injector.addSingleton<IThemeFacadeUseCases>(ThemeFacadeUseCasesImpl.new);
-
-  // ── Theme controller (viewmodel; depende apenas da facade) ──────
   injector.addSingleton<ThemeController>(ThemeController.new);
 
-  // ── Student service ────────────────────────────────────────────
-  injector.addSingleton<IStudentLocalStorage>(
-      StudentSQLiteService.new);
-
-  // ── Repositories ───────────────────────────────────────────────
+  // ── Student — agora usa SQLite ─────────────────────────────────
+  injector.addSingleton<IStudentLocalStorage>(StudentSQLiteService.new);
   injector.addSingleton<IStudentRepository>(StudentRepositoryImpl.new);
-
-  // ── Student use cases ──────────────────────────────────────────
   injector.addSingleton<IGetAllStudentsUseCase>(GetAllStudentsUseCaseImpl.new);
   injector.addSingleton<IGetStudentByIdUseCase>(GetStudentByIdUseCaseImpl.new);
   injector.addSingleton<ISaveStudentUseCase>(SaveStudentUseCaseImpl.new);
   injector.addSingleton<IUpdateStudentUseCase>(UpdateStudentUseCaseImpl.new);
   injector.addSingleton<IDeleteStudentUseCase>(DeleteStudentUseCaseImpl.new);
   injector.addSingleton<IGetRankingUseCase>(GetRankingUseCaseImpl.new);
-
-  // ── Facade ─────────────────────────────────────────────────────
   injector.addSingleton<IStudentFacadeUseCases>(StudentFacadeUseCasesImpl.new);
-
-  // ── ViewModel ──────────────────────────────────────────────────
   injector.addSingleton<StudentViewModel>(StudentViewModel.new);
 
   injector.commit();
